@@ -11,7 +11,7 @@ under `target/` or outside the checkout.
 | [heatmaps/](heatmaps/) | Prefix distance, affine reconstruction, statistical prediction, cumulative trace analysis, and their renderers. |
 | [gauntlet/](gauntlet/) | Generate gadget comparisons, collect traces, run six attack families, and render witnesses. |
 | [sat_solve/](sat_solve/) | Encode a zero-slice preimage problem as DIMACS, run an external solver, and independently verify its model. |
-| [structural_audit/](structural_audit/) | Near-linear O(|G| log |G|) black-box Stage-2 carrier-migration swap tracker, direct preimage inverter, and helper-bracket motif census. |
+| [structural_audit/](structural_audit/) | Near-linear black-box Stage-2 carrier-migration swap tracker, direct preimage inverter, and helper-bracket motif census. |
 | [preprocessing/](preprocessing/) | Standalone embedded-masking generation for controlled experiments. |
 | [gadgetization/](gadgetization/) | Python nonlinear gadget references and template exporters shared with the gauntlet and correctness tests. |
 | [python/](python/) | Rust implementation of the optional `local_mixing` Python heatmap extension. |
