@@ -11,6 +11,7 @@ under `target/` or outside the checkout.
 | [heatmaps/](heatmaps/) | Prefix distance, affine reconstruction, statistical prediction, cumulative trace analysis, and their renderers. |
 | [gauntlet/](gauntlet/) | Generate gadget comparisons, collect traces, run six attack families, and render witnesses. |
 | [sat_solve/](sat_solve/) | Encode a zero-slice preimage problem as DIMACS, run an external solver, and independently verify its model. |
+| [structural_audit/](structural_audit/) | Near-linear black-box Stage-2 carrier-migration swap tracker, direct preimage inverter, and helper-bracket motif census. |
 | [preprocessing/](preprocessing/) | Standalone embedded-masking generation for controlled experiments. |
 | [gadgetization/](gadgetization/) | Python nonlinear gadget references and template exporters shared with the gauntlet and correctness tests. |
 | [python/](python/) | Rust implementation of the optional `local_mixing` Python heatmap extension. |
@@ -247,6 +248,16 @@ codes, independent witness verification, and a random-input-cube variation.
 Use it with an `mpmct1` tape whose port convention you know. If the final
 pipeline output is packed ESOP, supply the equivalent expanded `mpmct1` tape.
 
+## Stage-2 structural inversion and motif audit
+
+The [structural audit guide](structural_audit/README.md) documents a pure-Python
+near-linear O(|G| log |G|) black-box pass (`security_tests/structural_audit/stage2_inversion.py`)
+that tracks opposite-direction 2-CNOT carrier migration swaps, extracts `C` from
+standalone Stage-2 (`three-mask` and `embedded-masking`, including Preset L8)
+and Stage-2 + `fcompress` outputs, independently verifies inverted preimages on
+the untouched tape, and counts residual `k3_bvb` and `delta5` helper-bracket
+motifs across pipeline stages. It does not invert full Stage 3-6 TDP circuits.
+
 ## Demixing probes
 
 The demixing probes `crossing_downhill` and `output_cone` depended on the old
@@ -271,5 +282,6 @@ reference implementation. Check templates and the retained workflows with:
 python -m security_tests.gadgetization.export_templates --check
 python -m unittest discover -s tests/python
 python -m unittest security_tests.sat_solve.test_workflow -v
+python -m unittest security_tests.structural_audit.test_stage2_inversion -v
 python security_tests/heatmaps/plot_hmap_trace.py --self-test
 ```

@@ -94,6 +94,9 @@ jobs:
       - name: SAT encoder and solver workflow correctness
         run: python -B -m unittest security_tests.sat_solve.test_workflow -v
 
+      - name: Stage-2 structural inversion and motif audit correctness
+        run: python -B -m unittest security_tests.structural_audit.test_stage2_inversion -v
+
       - name: Frozen database correctness tests
         run: cargo test --locked --test frozen_roundtrip --test mixer_db_replacement
 
